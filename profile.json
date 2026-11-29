@@ -1,0 +1,67 @@
+{
+  "identity": {
+    "name": "Naheel Al-Haddad",
+    "role": "Data Science & AI · UI/UX & Calligraphy",
+    "bio": "Building practical web tools, data-driven systems, and thoughtful interfaces."
+  },
+  "announcement": {
+    "text": "Open to internships & field training · Incoming Exchange Student at USM (March 2027)",
+    "ctaLabel": "Let's connect",
+    "ctaUrl": "https://www.linkedin.com/"
+  },
+  "featuredProjects": [
+    {
+      "name": "ASU Support",
+      "repo": "naheelalhaddad/ASUSupport",
+      "tagline": "Student resource hub & AI office-hours extractor",
+      "tags": ["JavaScript", "Gemini API", "Netlify"]
+    },
+    {
+      "name": "Expo FITers 2026",
+      "repo": "naheelalhaddad/expo-fiters",
+      "tagline": "Real-time graduation project voting dashboard",
+      "tags": ["Supabase", "UI/UX", "Real-time"]
+    },
+    {
+      "name": "IEEE Design Your Own ID",
+      "repo": "naheelalhaddad/ieeedesignyourownid",
+      "tagline": "Interactive pixel-character ID web app",
+      "tags": ["HTML/CSS", "JavaScript", "GitHub Pages"]
+    }
+  ],
+  "highlights": [
+    {
+      "org": "Sky Software",
+      "role": "Customer Success Engineer Intern",
+      "detail": "Jana ERP workflows, client support & documentation"
+    },
+    {
+      "org": "IEEE ASU Student Branch",
+      "role": "Web Master & Academic Mentor",
+      "detail": "Branch web UI/UX, automation & CS review sessions"
+    }
+  ],
+  "levelingUp": [
+    {
+      "title": "Personal Routine-Tracking PWA",
+      "status": "In Progress",
+      "detail": "Cloudflare Workers, D1 & Gemini API"
+    },
+    {
+      "title": "German Language",
+      "status": "Learning",
+      "detail": "Daily vocabulary & comprehension practice"
+    }
+  ],
+  "offTheClock": {
+    "reading": "Currently reading: Add your current mystery or non-fiction book",
+    "music": "Study vibe: Low-volume tracks with lyrics",
+    "craft": "UI/UX wireframes, hand-lettered calligraphy & visual art"
+  },
+  "location": {
+    "city": "Amman",
+    "lat": 31.9539,
+    "lon": 35.9106,
+    "timezone": "Asia/Amman"
+  }
+}
