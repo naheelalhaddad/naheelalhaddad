@@ -1,24 +1,18 @@
-<!-- TOP STRIP: ANNOUNCEMENT BANNER -->
+<!-- TOP STRIP: SHIMMERING ANNOUNCEMENT BANNER -->
 <p align="center">
   <a href="https://www.linkedin.com/"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/banner-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/banner-light.svg"><img alt="Announcement Banner" src="./assets/banner-dark.svg" width="98%"></picture></a>
 </p>
 
-<!-- ROW 1: IDENTITY (59%) + LIVE AMMAN STATUS (38%) -->
+<!-- ROW 1: LIVING PIXEL STUDIO HERO (LIVE VIA CLOUDFLARE WORKER) -->
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/identity-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="./assets/identity-light.svg">
-    <img alt="Naheel Al-Haddad Identity Card" src="./assets/identity-dark.svg" width="59%">
-  </picture>
-  &nbsp;
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://naheel-profile-live.naheelalhaddad.workers.dev/status.svg?theme=dark">
-    <source media="(prefers-color-scheme: light)" srcset="https://naheel-profile-live.naheelalhaddad.workers.dev/status.svg?theme=light">
-    <img alt="Live Amman Status Card" src="https://naheel-profile-live.naheelalhaddad.workers.dev/status.svg?theme=dark" width="38%">
+    <source media="(prefers-color-scheme: dark)" srcset="https://naheel-profile-live.naheelalhaddad.workers.dev/hero.svg?theme=dark">
+    <source media="(prefers-color-scheme: light)" srcset="https://naheel-profile-live.naheelalhaddad.workers.dev/hero.svg?theme=light">
+    <img alt="Naheel Living Pixel Studio Hero" src="https://naheel-profile-live.naheelalhaddad.workers.dev/hero.svg?theme=dark" width="98%">
   </picture>
 </p>
 
-<!-- ROW 2: FEATURED PROJECTS (3 EQUAL CARDS) -->
+<!-- ROW 2: FEATURED QUESTS / PROJECTS (3 EQUAL CARDS) -->
 <p align="center">
   <a href="https://github.com/naheelalhaddad/ASUSupport"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/project-1-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/project-1-light.svg"><img alt="ASU Support" src="./assets/project-1-dark.svg" width="31.5%"></picture></a>
   &nbsp;
@@ -27,7 +21,7 @@
   <a href="https://github.com/naheelalhaddad/ieeedesignyourownid"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/project-3-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/project-3-light.svg"><img alt="IEEE Design Your Own ID" src="./assets/project-3-dark.svg" width="31.5%"></picture></a>
 </p>
 
-<!-- ROW 3: HIGHLIGHTS (54%) + LEVELING UP (43%) -->
+<!-- ROW 3: HIGHLIGHTS (54%) + PIXEL RPG LEVELING UP (43%) -->
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/highlights-dark.svg">
@@ -42,7 +36,7 @@
   </picture>
 </p>
 
-<!-- ROW 4: OFF THE CLOCK (LIVE VIA WORKER) -->
+<!-- ROW 4: ANIMATED OFF THE CLOCK (LIVE VIA CLOUDFLARE WORKER) -->
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://naheel-profile-live.naheelalhaddad.workers.dev/off-clock.svg?theme=dark">
@@ -51,7 +45,7 @@
   </picture>
 </p>
 
-<!-- ROW 5: INTERACTIVE COMMUNITY HUB (WIRED IN PHASE 5) -->
+<!-- ROW 5: INTERACTIVE COMMUNITY CORNER -->
 <br>
 
 ### Community Corner
