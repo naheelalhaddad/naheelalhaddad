@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="430" height="220" viewBox="0 0 430 220" fill="none">
+  <style>
+    .sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    
+  </style>
+  
+  <rect x="1" y="1" width="428" height="218" rx="18" fill="#161B22" stroke="#30363D" stroke-width="1.5"/>
+  <text x="24" y="36" class="mono" font-size="11" font-weight="600" letter-spacing="1.2" fill="#8B949E">CURRENTLY LEVELING UP</text>
+  
+  <rect x="24" y="54" width="382" height="64" rx="12" fill="#21262D" stroke="#30363D"/>
+  <text x="38" y="79" class="sans" font-size="14" font-weight="700" fill="#F0F6FC">Personal Routine-Tracking PWA</text>
+  <rect x="301" y="64" width="93" height="21" rx="10.5" fill="#2B2118" stroke="#E08E45" stroke-opacity="0.4"/>
+  <text x="347.6" y="78" text-anchor="middle" class="mono" font-size="10.5" font-weight="600" fill="#E08E45">In Progress</text>
+  <text x="38" y="102" class="sans" font-size="12.5" fill="#8B949E">Cloudflare Workers, D1 &amp; Gemini API</text>
+
+  <rect x="24" y="130" width="382" height="64" rx="12" fill="#21262D" stroke="#30363D"/>
+  <text x="38" y="155" class="sans" font-size="14" font-weight="700" fill="#F0F6FC">German Language</text>
+  <rect x="322" y="140" width="72" height="21" rx="10.5" fill="#2B2118" stroke="#E08E45" stroke-opacity="0.4"/>
+  <text x="357.8" y="154" text-anchor="middle" class="mono" font-size="10.5" font-weight="600" fill="#E08E45">Learning</text>
+  <text x="38" y="178" class="sans" font-size="12.5" fill="#8B949E">Daily vocabulary &amp; comprehension practice</text>
+
+
+</svg>

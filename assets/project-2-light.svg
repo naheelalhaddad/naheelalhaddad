@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="315" height="205" viewBox="0 0 315 205" fill="none">
+  <style>
+    .sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    
+  </style>
+  
+  <rect x="1" y="1" width="313" height="203" rx="18" fill="#F6F8FA" stroke="#D0D7DE" stroke-width="1.5"/>
+  <text x="24" y="34" class="mono" font-size="10.5" font-weight="600" letter-spacing="1.1" fill="#C26D23">FEATURED</text>
+  <text x="291" y="35" text-anchor="end" class="sans" font-size="15" font-weight="600" fill="#57606A">↗</text>
+  <text x="24" y="66" class="sans" font-size="18.5" font-weight="700" fill="#1F2328">Expo FITers 2026</text>
+  <text x="24" y="94" class="sans" font-size="13" fill="#57606A">Real-time graduation project</text><text x="24" y="113" class="sans" font-size="13" fill="#57606A">voting dashboard</text>
+  <rect x="24" y="136" width="72" height="22" rx="11" fill="#EAECEF" stroke="#D0D7DE"/><text x="60.2" y="150.5" text-anchor="middle" class="mono" font-size="10.5" fill="#57606A">Supabase</text><rect x="102" y="136" width="52" height="22" rx="11" fill="#EAECEF" stroke="#D0D7DE"/><text x="128.4" y="150.5" text-anchor="middle" class="mono" font-size="10.5" fill="#57606A">UI/UX</text><rect x="160" y="136" width="79" height="22" rx="11" fill="#EAECEF" stroke="#D0D7DE"/><text x="200.0" y="150.5" text-anchor="middle" class="mono" font-size="10.5" fill="#57606A">Real-time</text>
+  <line x1="24" y1="172" x2="291" y2="172" stroke="#D0D7DE"/>
+  <text x="24" y="190" class="mono" font-size="11" fill="#57606A">expo-fiters</text>
+  <text x="291" y="190" text-anchor="end" class="mono" font-size="10.5" fill="#C26D23">Auto-sync · Ph 4</text>
+
+</svg>

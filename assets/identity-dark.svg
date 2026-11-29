@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="590" height="220" viewBox="0 0 590 220" fill="none">
+  <style>
+    .sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    
+  </style>
+  
+  <rect x="1" y="1" width="588" height="218" rx="18" fill="#161B22" stroke="#30363D" stroke-width="1.5"/>
+  <text x="28" y="36" class="mono" font-size="11" font-weight="600" letter-spacing="1.2" fill="#E08E45">PORTFOLIO · AMMAN, JO</text>
+  <text x="28" y="76" class="sans" font-size="30" font-weight="700" fill="#F0F6FC">Naheel Al-Haddad</text>
+  <text x="28" y="102" class="sans" font-size="14" font-weight="600" fill="#E08E45">Data Science &amp; AI · UI/UX &amp; Calligraphy</text>
+  <text x="28" y="134" class="sans" font-size="14" fill="#8B949E">Building practical web tools, data-driven systems, and</text><text x="28" y="155" class="sans" font-size="14" fill="#8B949E">thoughtful interfaces.</text>
+  <rect x="28" y="172" width="65" height="24" rx="12" fill="#21262D" stroke="#30363D"/><text x="60.6" y="188" text-anchor="middle" class="mono" font-size="11" fill="#8B949E">Python</text><rect x="101" y="172" width="144" height="24" rx="12" fill="#21262D" stroke="#30363D"/><text x="173.4" y="188" text-anchor="middle" class="mono" font-size="11" fill="#8B949E">Data Science &amp; AI</text><rect x="254" y="172" width="72" height="24" rx="12" fill="#21262D" stroke="#30363D"/><text x="289.8" y="188" text-anchor="middle" class="mono" font-size="11" fill="#8B949E">Web Dev</text><rect x="334" y="172" width="159" height="24" rx="12" fill="#21262D" stroke="#30363D"/><text x="413.4" y="188" text-anchor="middle" class="mono" font-size="11" fill="#8B949E">UI/UX &amp; Calligraphy</text>
+
+</svg>
