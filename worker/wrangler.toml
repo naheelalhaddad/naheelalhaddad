@@ -1,0 +1,7 @@
+﻿name = "naheel-profile-live"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+
+[[kv_namespaces]]
+binding = "PROFILE_KV"
+id = "4dbf9f0544f24bf880f45dee96b894f0"

@@ -2,20 +2,21 @@
 <p align="center">
   <a href="https://www.linkedin.com/">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="./assets/banner-dark.svg">
-      <source media="(prefers-color-scheme: light)" srcset="./assets/banner-light.svg">
-      <img alt="Announcement Banner" src="./assets/banner-dark.svg" width="98%">
-    </picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://naheel-profile-live.YOUR-SUBDOMAIN.workers.dev/status.svg?theme=dark">
+    <source media="(prefers-color-scheme: light)" srcset="https://naheel-profile-live.YOUR-SUBDOMAIN.workers.dev/status.svg?theme=light">
+    <img alt="Live Amman Status Card" src="https://naheel-profile-live.YOUR-SUBDOMAIN.workers.dev/status.svg?theme=dark" width="38%">
+  </picture>
   </a>
 </p>
 
 <!-- ROW 1: IDENTITY (59%) + LIVE AMMAN STATUS (38%) -->
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/identity-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="./assets/identity-light.svg">
-    <img alt="Naheel Al-Haddad Identity Card" src="./assets/identity-dark.svg" width="59%">
+    <source media="(prefers-color-scheme: dark)" srcset="https://naheel-profile-live.YOUR-SUBDOMAIN.workers.dev/off-clock.svg?theme=dark">
+    <source media="(prefers-color-scheme: light)" srcset="https://naheel-profile-live.YOUR-SUBDOMAIN.workers.dev/off-clock.svg?theme=light">
+    <img alt="Off the Clock" src="https://naheel-profile-live.YOUR-SUBDOMAIN.workers.dev/off-clock.svg?theme=dark" width="98%">
   </picture>
+</p>
   &nbsp;
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/status-dark.svg">
