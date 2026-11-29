@@ -57,9 +57,22 @@
 ### Community Corner
 
 <!-- POLL:START -->
-_Interactive quick poll coming in Phase 5._
+#### Quick Poll — What should I build or share next?
+
+| Option (click to vote) | Progress | Votes |
+| :--- | :--- | :---: |
+| [**AI student tool**](https://github.com/naheelalhaddad/naheelalhaddad/issues/new?title=poll:ai_tool&body=Just+click+%22Create%22+below+to+cast+your+vote!) | `░░░░░░░░░░░░░░` 0% | **0** |
+| [**Interactive pixel / mini web game**](https://github.com/naheelalhaddad/naheelalhaddad/issues/new?title=poll:pixel_app&body=Just+click+%22Create%22+below+to+cast+your+vote!) | `░░░░░░░░░░░░░░` 0% | **0** |
+| [**Open-source UI/UX & calligraphy kit**](https://github.com/naheelalhaddad/naheelalhaddad/issues/new?title=poll:design_kit&body=Just+click+%22Create%22+below+to+cast+your+vote!) | `░░░░░░░░░░░░░░` 0% | **0** |
+| [**Interactive Data Science breakdown**](https://github.com/naheelalhaddad/naheelalhaddad/issues/new?title=poll:data_viz&body=Just+click+%22Create%22+below+to+cast+your+vote!) | `░░░░░░░░░░░░░░` 0% | **0** |
+
+<sub>Total votes: **0** · Powered by GitHub Actions (1 vote per GitHub account)</sub>
 <!-- POLL:END -->
 
 <!-- GUESTBOOK:START -->
-_Visitor guestbook coming in Phase 5._
+#### Visitor Guestbook
+
+Want to say hi or drop a mystery book / coffee rec? [**Sign the Guestbook →**](https://github.com/naheelalhaddad/naheelalhaddad/issues/new?title=guestbook:Hello+Naheel!&body=Replace+the+message+after+guestbook:+in+the+title+above+(or+drop+a+mystery+book+or+coffee+rec)+and+click+Create.)
+
+_No signatures yet — be the first to leave a note!_
 <!-- GUESTBOOK:END -->

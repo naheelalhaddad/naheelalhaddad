@@ -1,0 +1,54 @@
+name: Community Corner (Poll & Guestbook)
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  update-community:
+    if: >-
+      startsWith(github.event.issue.title, 'poll:') ||
+      startsWith(github.event.issue.title, 'Poll:') ||
+      startsWith(github.event.issue.title, 'guestbook:') ||
+      startsWith(github.event.issue.title, 'Guestbook:')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Update poll or guestbook
+        env:
+          ISSUE_TITLE: ${{ github.event.issue.title }}
+          ISSUE_BODY: ${{ github.event.issue.body }}
+          ISSUE_AUTHOR: ${{ github.event.issue.user.login }}
+        run: python scripts/update_community.py
+
+      - name: Commit changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add community.json README.md
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+          else
+            git commit -m "chore: update community corner via #${{ github.event.issue.number }}"
+            git push
+          fi
+
+      - name: Reply and close issue
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          ISSUE_AUTHOR: ${{ github.event.issue.user.login }}
+        run: |
+          gh issue comment "$ISSUE_NUMBER" --body "Thanks for stopping by, @${ISSUE_AUTHOR}! Your entry is now live on the profile README."
+          gh issue close "$ISSUE_NUMBER" --reason completed
