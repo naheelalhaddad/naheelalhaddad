@@ -1,6 +1,10 @@
 import html
 import json
+import os
 import textwrap
+import urllib.error
+import urllib.request
+from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -8,7 +12,9 @@ PROFILE_PATH = ROOT / "profile.json"
 ASSETS_DIR = ROOT / "assets"
 ASSETS_DIR.mkdir(exist_ok=True)
 
-
+# Swap these two hex codes to switch accents anytime:
+# Warm amber/terracotta: "#E08E45" (dark) / "#C26D23" (light)
+# Muted lavender/indigo: "#A78BFA" (dark) / "#7C3AED" (light)
 THEMES = {
     "dark": {
         "bg": "#161B22",
@@ -48,12 +54,42 @@ def wrap_lines(text: str, width: int, max_lines: int = 2) -> list[str]:
     return lines or [""]
 
 
-def strip_prefix(text: str, prefixes: tuple[str, ...]) -> str:
-    lower = text.lower()
-    for prefix in prefixes:
-        if lower.startswith(prefix):
-            return text[len(prefix) :].strip()
-    return text
+def format_pushed_date(pushed_at: str) -> str:
+    if not pushed_at:
+        return "Active"
+    dt = datetime.fromisoformat(pushed_at.replace("Z", "+00:00"))
+    days = (datetime.now(timezone.utc) - dt).days
+    if days <= 0:
+        return "Today"
+    if days < 30:
+        return f"{days}d ago"
+    return dt.strftime("%b %d")
+
+
+def fetch_repo_badge(repo: str, fallback: str = "Live project") -> str:
+    if not repo or "/" not in repo:
+        return fallback
+
+    url = f"https://api.github.com/repos/{repo}"
+    headers = {
+        "Accept": "application/vnd.github+json",
+        "User-Agent": "naheel-profile-sync",
+    }
+    token = os.getenv("GITHUB_TOKEN")
+    if token:
+        headers["Authorization"] = f"Bearer {token}"
+
+    req = urllib.request.Request(url, headers=headers)
+    try:
+        with urllib.request.urlopen(req, timeout=10) as resp:
+            info = json.loads(resp.read().decode("utf-8"))
+        stars = int(info.get("stargazers_count", 0))
+        date_str = format_pushed_date(info.get("pushed_at", ""))
+        if stars > 0:
+            return f"★ {stars} · {date_str}"
+        return f"Updated {date_str}"
+    except (urllib.error.URLError, TimeoutError, ValueError, KeyError):
+        return fallback
 
 
 def svg_wrap(w: int, h: int, body: str, extra_css: str = "") -> str:
@@ -124,33 +160,7 @@ def build_identity(data: dict, t: dict) -> str:
     return svg_wrap(590, 220, body)
 
 
-def build_status_placeholder(data: dict, t: dict) -> str:
-    city = esc(data.get("location", {}).get("city", "Amman"))
-    css = """
-    @keyframes pulse {
-      0% { transform: scale(1); opacity: 0.75; }
-      70% { transform: scale(2.2); opacity: 0; }
-      100% { transform: scale(2.2); opacity: 0; }
-    }
-    .ping { transform-origin: 34px 33px; animation: pulse 2.2s ease-out infinite; }
-    """
-    body = f"""
-  <rect x="1" y="1" width="378" height="218" rx="18" fill="{t['bg']}" stroke="{t['border']}" stroke-width="1.5"/>
-  <circle cx="34" cy="33" r="4.5" fill="{t['live']}" class="ping"/>
-  <circle cx="34" cy="33" r="4" fill="{t['live']}"/>
-  <text x="48" y="37" class="mono" font-size="11" font-weight="600" letter-spacing="1.2" fill="{t['muted']}">LIVE · {city.upper()}</text>
-  <text x="28" y="84" class="sans" font-size="30" font-weight="700" fill="{t['text']}">UTC+3</text>
-  <text x="28" y="108" class="sans" font-size="13.5" fill="{t['muted']}">Connecting live weather in Phase 3</text>
-  <line x1="28" y1="130" x2="352" y2="130" stroke="{t['border']}"/>
-  <text x="28" y="158" class="sans" font-size="13.5" font-weight="600" fill="{t['accent']}">☕ Coffee Status</text>
-  <text x="150" y="158" class="sans" font-size="13.5" fill="{t['text']}">Syncing via Worker</text>
-  <text x="28" y="188" class="sans" font-size="13.5" font-weight="600" fill="{t['muted']}">👀 Profile Views</text>
-  <text x="150" y="188" class="mono" font-size="13" fill="{t['text']}">Live in Phase 3</text>
-"""
-    return svg_wrap(380, 220, body, css)
-
-
-def build_project(proj: dict, t: dict) -> str:
+def build_project(proj: dict, badge: str, t: dict) -> str:
     name = esc(proj.get("name", "Project"))
     repo = proj.get("repo", "")
     repo_short = esc(repo.split("/")[-1] if repo else "project")
@@ -182,7 +192,7 @@ def build_project(proj: dict, t: dict) -> str:
   {"".join(tag_svg)}
   <line x1="24" y1="172" x2="291" y2="172" stroke="{t['border']}"/>
   <text x="24" y="190" class="mono" font-size="11" fill="{t['muted']}">{repo_short}</text>
-  <text x="291" y="190" text-anchor="end" class="mono" font-size="10.5" fill="{t['accent']}">Auto-sync · Ph 4</text>
+  <text x="291" y="190" text-anchor="end" class="mono" font-size="10.5" fill="{t['accent']}">{esc(badge)}</text>
 """
     return svg_wrap(315, 205, body)
 
@@ -234,55 +244,28 @@ def build_leveling_up(data: dict, t: dict) -> str:
     return svg_wrap(430, 220, body)
 
 
-def build_off_clock(data: dict, t: dict) -> str:
-    off = data.get("offTheClock", {})
-    reading = strip_prefix(off.get("reading", ""), ("currently reading:", "reading:"))
-    music = strip_prefix(off.get("music", ""), ("study vibe:", "music:", "now playing:"))
-    craft = off.get("craft", "")
-
-    cols = [
-        ("READING", wrap_lines(reading, width=36, max_lines=2), 28),
-        ("MUSIC VIBE", wrap_lines(music, width=36, max_lines=2), 352),
-        ("VISUAL CRAFT", wrap_lines(craft, width=36, max_lines=2), 676),
-    ]
-    cols_svg = []
-    for label, lines, x in cols:
-        cols_svg.append(
-            f'<text x="{x}" y="60" class="mono" font-size="10.5" font-weight="600" letter-spacing="1.1" fill="{t["accent"]}">{label}</text>'
-        )
-        for i, line in enumerate(lines):
-            cols_svg.append(
-                f'<text x="{x}" y="{83 + i * 20}" class="sans" font-size="13.5" fill="{t["text"]}">{esc(line)}</text>'
-            )
-
-    body = f"""
-  <rect x="1" y="1" width="968" height="133" rx="18" fill="{t['bg']}" stroke="{t['border']}" stroke-width="1.5"/>
-  <text x="28" y="32" class="mono" font-size="11" font-weight="600" letter-spacing="1.2" fill="{t['muted']}">OFF THE CLOCK</text>
-  <line x1="332" y1="48" x2="332" y2="112" stroke="{t['border']}"/>
-  <line x1="656" y1="48" x2="656" y2="112" stroke="{t['border']}"/>
-  {"".join(cols_svg)}
-"""
-    return svg_wrap(970, 135, body)
-
-
 def main() -> None:
     data = json.loads(PROFILE_PATH.read_text(encoding="utf-8"))
     projects = data.get("featuredProjects", [])[:3]
 
+    # Fetch live GitHub stats once per repo so dark & light cards stay in sync
+    badges = [
+        fetch_repo_badge(proj.get("repo", ""), proj.get("fallbackBadge", "Live project"))
+        for proj in projects
+    ]
+
     for mode, theme in THEMES.items():
         (ASSETS_DIR / f"banner-{mode}.svg").write_text(build_banner(data, theme), encoding="utf-8")
         (ASSETS_DIR / f"identity-{mode}.svg").write_text(build_identity(data, theme), encoding="utf-8")
-        (ASSETS_DIR / f"status-{mode}.svg").write_text(build_status_placeholder(data, theme), encoding="utf-8")
         (ASSETS_DIR / f"highlights-{mode}.svg").write_text(build_highlights(data, theme), encoding="utf-8")
         (ASSETS_DIR / f"leveling-up-{mode}.svg").write_text(build_leveling_up(data, theme), encoding="utf-8")
-        (ASSETS_DIR / f"off-clock-{mode}.svg").write_text(build_off_clock(data, theme), encoding="utf-8")
 
-        for idx, proj in enumerate(projects, start=1):
+        for idx, (proj, badge) in enumerate(zip(projects, badges), start=1):
             (ASSETS_DIR / f"project-{idx}-{mode}.svg").write_text(
-                build_project(proj, theme), encoding="utf-8"
+                build_project(proj, badge, theme), encoding="utf-8"
             )
 
-    print("Generated dark and light Bento SVG assets in assets/.")
+    print("Synced SVG assets:", dict(zip([p.get("name") for p in projects], badges)))
 
 
 if __name__ == "__main__":
