@@ -2,12 +2,26 @@
   "poll": {
     "question": "What should I build or share next?",
     "options": [
-      { "id": "ai_tool", "label": "AI student tool" },
-      { "id": "pixel_app", "label": "Interactive pixel / mini web game" },
-      { "id": "design_kit", "label": "Open-source UI/UX & calligraphy kit" },
-      { "id": "data_viz", "label": "Interactive Data Science breakdown" }
+      {
+        "id": "ai_tool",
+        "label": "AI student tool"
+      },
+      {
+        "id": "pixel_app",
+        "label": "Interactive pixel / mini web game"
+      },
+      {
+        "id": "design_kit",
+        "label": "Open-source UI/UX & calligraphy kit"
+      },
+      {
+        "id": "data_viz",
+        "label": "Interactive Data Science breakdown"
+      }
     ],
-    "votes": {}
+    "votes": {
+      "charcoal0163": "pixel_app"
+    }
   },
   "guestbook": []
 }

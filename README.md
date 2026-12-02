@@ -56,11 +56,11 @@
 | Option (click to vote) | Progress | Votes |
 | :--- | :--- | :---: |
 | [**AI student tool**](https://github.com/naheelalhaddad/naheelalhaddad/issues/new?title=poll:ai_tool&body=Just+click+%22Create%22+below+to+cast+your+vote!) | `░░░░░░░░░░░░░░` 0% | **0** |
-| [**Interactive pixel / mini web game**](https://github.com/naheelalhaddad/naheelalhaddad/issues/new?title=poll:pixel_app&body=Just+click+%22Create%22+below+to+cast+your+vote!) | `░░░░░░░░░░░░░░` 0% | **0** |
+| [**Interactive pixel / mini web game**](https://github.com/naheelalhaddad/naheelalhaddad/issues/new?title=poll:pixel_app&body=Just+click+%22Create%22+below+to+cast+your+vote!) | `██████████████` 100% | **1** |
 | [**Open-source UI/UX & calligraphy kit**](https://github.com/naheelalhaddad/naheelalhaddad/issues/new?title=poll:design_kit&body=Just+click+%22Create%22+below+to+cast+your+vote!) | `░░░░░░░░░░░░░░` 0% | **0** |
 | [**Interactive Data Science breakdown**](https://github.com/naheelalhaddad/naheelalhaddad/issues/new?title=poll:data_viz&body=Just+click+%22Create%22+below+to+cast+your+vote!) | `░░░░░░░░░░░░░░` 0% | **0** |
 
-<sub>Total votes: **0** · Powered by GitHub Actions (1 vote per GitHub account)</sub>
+<sub>Total votes: **1** · Powered by GitHub Actions (1 vote per GitHub account)</sub>
 <!-- POLL:END -->
 
 <!-- GUESTBOOK:START -->
