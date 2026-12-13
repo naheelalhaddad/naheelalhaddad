@@ -28,6 +28,6 @@
   <rect x="24" y="138" width="86" height="22" rx="11" fill="#1E2744" stroke="#2B3657"/><text x="67.0" y="152.5" text-anchor="middle" class="mono" font-size="10.5" fill="#94A3C8">JavaScript</text><rect x="116" y="138" width="86" height="22" rx="11" fill="#1E2744" stroke="#2B3657"/><text x="159.0" y="152.5" text-anchor="middle" class="mono" font-size="10.5" fill="#94A3C8">Gemini API</text><rect x="208" y="138" width="66" height="22" rx="11" fill="#1E2744" stroke="#2B3657"/><text x="240.8" y="152.5" text-anchor="middle" class="mono" font-size="10.5" fill="#94A3C8">Netlify</text>
   <line x1="24" y1="174" x2="291" y2="174" stroke="#2B3657"/>
   <text x="24" y="193" class="mono" font-size="11" fill="#94A3C8">ASUSupport</text>
-  <text x="291" y="193" text-anchor="end" class="mono" font-size="10.5" font-weight="600" fill="#73DACA">Updated 3d ago</text>
+  <text x="291" y="193" text-anchor="end" class="mono" font-size="10.5" font-weight="600" fill="#73DACA">Updated 4d ago</text>
 
 </svg>
